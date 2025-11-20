@@ -1,0 +1,11 @@
+<Project>
+	<PropertyGroup>
+		<SanteDBBuildTasksPath Condition="'$(SanteDBBuildTasksPath)' == '' and '$(MSBuildThisFile)' == 'SanteDB.Build.Targets'">$(MSBuildThisFileDirectory)</SanteDBBuildTasksPath>
+		<SanteDBBuildTasksLib Condition="'$(OS)' == 'Windows_NT'">$([MSBUILD]::Unescape($(SanteDBBuildTasksPath)\SanteDB.Build.Tasks.dll))</SanteDBBuildTasksLib>
+		<SanteDBBuildTasksLib Condition="'$(OS)' != 'Windows_NT'">$(SanteDBBuildTasksPath)\SanteDB.Build.Tasks.dll</SanteDBBuildTasksLib>
+		<SanteDBBuildTasksLib Condition="!Exists('$(SanteDBBuildTasksLib)')">SanteDB.Build.Tasks.dll</SanteDBBuildTasksLib>
+	</PropertyGroup>
+
+	<UsingTask AssemblyFile="$(SanteDBBuildTasksLib)" TaskName="SanteDB.Build.Tasks.Inno6BuildTask" />
+	<UsingTask AssemblyFile="$(SanteDBBuildTasksLib)" TaskName="SanteDB.Build.Tasks.IncludeAppletsTask" />
+</Project>
