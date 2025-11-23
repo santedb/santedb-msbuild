@@ -4,6 +4,7 @@ using SanteDB.Core.Data;
 using SanteDB.PakMan.Repository;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -33,7 +34,7 @@ namespace SanteDB.BuildTasks
         /// The input applets
         /// </summary>
         [Required]
-        public ITaskItem[]? InputApplets
+        public ITaskItem[] InputApplets
         {
             get;
             set;
@@ -43,7 +44,7 @@ namespace SanteDB.BuildTasks
         /// The input applets
         /// </summary>
         [Output]
-        public ITaskItem[]? ResolvedApplets
+        public ITaskItem[] ResolvedApplets
         {
             get;
             set;
@@ -52,7 +53,7 @@ namespace SanteDB.BuildTasks
         /// <summary>
         /// Target directory where applets should be placed
         /// </summary>
-        public String? TargetDirectory
+        public String TargetDirectory
         {
             get;
             set;

@@ -1,0 +1,28 @@
+<Project>
+	<PropertyGroup>
+		<SanteDBBuildTasksPath Condition="'$(SanteDBBuildTasksPath)' == '' and '$(MSBuildThisFile)' == 'SanteDB.Build.targets'">$(MSBuildThisFileDirectory)</SanteDBBuildTasksPath>
+		<SanteDBBuildTasksLib Condition="'$(OS)' == 'Windows_NT'">$([MSBUILD]::Unescape($(SanteDBBuildTasksPath)\SanteDB.Build.Tasks.dll))</SanteDBBuildTasksLib>
+		<SanteDBBuildTasksLib Condition="'$(OS)' != 'Windows_NT'">$(SanteDBBuildTasksPath)\SanteDB.Build.Tasks.dll</SanteDBBuildTasksLib>
+		<SanteDBBuildTasksLib Condition="!Exists('$(SanteDBBuildTasksLib)')">SanteDB.Build.Tasks.dll</SanteDBBuildTasksLib>
+	</PropertyGroup>
+
+	<UsingTask AssemblyFile="$(SanteDBBuildTasksLib)" TaskName="SanteDB.Build.Tasks.Inno6BuildTask" />
+	<UsingTask AssemblyFile="$(SanteDBBuildTasksLib)" TaskName="SanteDB.Build.Tasks.IncludeAppletsTask" />
+
+	<PropertyGroup Condition="'$(SanteDBAppletTarget)'==''">
+		<SanteDBAppletTarget>$(TargetDir)\applets</SanteDBAppletTarget>
+	</PropertyGroup>
+	<PropertyGroup Condition="'@(InnoSetupScript)' != ''">
+		<InnoSetupOutput Condition="'@(InnoSetupOutput)'==''">$(TargetDir)\installer</InnoSetupOutput>
+	</PropertyGroup>
+
+	<Target Name="_SanteDBDownloadAppletsTask" BeforeTargets="BeforeBuild" Condition="@(SanteDBApplet-&gt;Count()) &gt; 0 &amp;&amp; @(SanteDBAppletTarget)">
+		<SanteDB.Build.Tasks.IncludeAppletsTask InputApplets="@(SanteDBApplet)" TargetDirectory="'@(SanteDBAppletTarget)'">
+			<Output TaskParameter="ResolvedApplets" ItemName="SanteDBResolvedApplets" />
+		</SanteDB.Build.Tasks.IncludeAppletsTask>
+	</Target>
+
+	<Target Name="_BuildInstaller" AfterTargets="AfterBuild" Condition="'$(InnoSetupScript)' != '' &amp;&amp; '$(Configuration)' == 'Release'">
+		<SanteDB.Build.Tasks.Inno6BuildTask ScriptFile="'$(InnoSetupScript)'" OutputPath="'$(InnoSetupOuput)'" Defines="$(InnoSetupDefine)" />
+	</Target>
+</Project> 

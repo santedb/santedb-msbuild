@@ -2,7 +2,7 @@
 using Microsoft.Build.Utilities;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -35,7 +35,7 @@ namespace SanteDB.BuildTasks
         /// </summary>
         /// <value>InnoSetup file, example: C:\Setup.iss</value>
         [Microsoft.Build.Framework.Required]
-        public string? ScriptFile
+        public string ScriptFile
         {
             get;
             set;
@@ -44,7 +44,7 @@ namespace SanteDB.BuildTasks
         /// Specify output filename
         /// </summary>
         /// <value>Name for setup, examples: MySetup.exe</value>
-        public string? OutputFileName
+        public string OutputFileName
         {
             get;
             set;
@@ -54,7 +54,7 @@ namespace SanteDB.BuildTasks
         /// Specify output path
         /// </summary>
         /// <value>Path for output setup, example: C:\Setups</value>
-        public string? OutputPath
+        public string OutputPath
         {
             get;
             set;
@@ -64,7 +64,7 @@ namespace SanteDB.BuildTasks
         /// Quiet compile
         /// </summary>
         /// <value>True o False</value>
-        public string? Quiet
+        public string Quiet
         {
             get
             {
@@ -94,7 +94,7 @@ namespace SanteDB.BuildTasks
                 else
                 {
                     // parse the string
-                    this.m_defines = value.Split(';').Select(o => o.Split('='))!.ToDictionary(
+                    this.m_defines = value.Split(';').Select(o => o.Split('=')).ToDictionary(
                         k => k[0],
                         v => v.Length == 1 ? String.Empty : v[1]
                     );
